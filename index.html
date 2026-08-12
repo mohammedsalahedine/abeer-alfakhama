@@ -1,0 +1,993 @@
+
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>عبير الفخامة — دار عطور فاخرة</title>
+  <meta name="description" content="تشكيلة منتقاة من أندر العطور الشرقية والغربية — عود، عنبر، وورد. عبير الفخامة، الرياض." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,800;1,400;1,600&family=Amiri:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --bg:            oklch(97.5% 0.012 76);
+      --surface:       oklch(99.2% 0.008 76);
+      --surface-2:     oklch(95% 0.016 74);
+      --fg:            oklch(26% 0.024 55);
+      --muted:         oklch(52% 0.024 60);
+      --border:        oklch(88% 0.016 74);
+      --border-strong: oklch(71% 0.085 75);
+      --accent:        oklch(74.5% 0.13 78);
+      --accent-ink:    oklch(56% 0.115 76);
+      --accent-soft:   oklch(85% 0.085 80);
+      --gold-tint:     rgba(212,175,55,.16);
+      --danger:        oklch(58% 0.15 28);
+      --font-display: 'Playfair Display','Amiri',Georgia,serif;
+      --font-body:    'Inter',-apple-system,'Segoe UI',system-ui,sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--font-body);
+      background: var(--bg);
+      color: var(--fg);
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+    img, svg { display: block; max-width: 100%; }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; cursor: pointer; border: 0; background: none; color: inherit; }
+    ul { list-style: none; }
+    ::selection { background: var(--accent); color: #0a0a0a; }
+    section[id] { scroll-margin-top: 88px; }
+
+    ::-webkit-scrollbar { width: 10px; }
+    ::-webkit-scrollbar-thumb { background: rgba(180,140,40,.35); border-radius: 99px; border: 3px solid var(--bg); }
+    ::-webkit-scrollbar-track { background: var(--bg); }
+
+    .wrap { max-width: 1240px; margin-inline: auto; padding-inline: 24px; }
+    .section { padding-block: clamp(80px, 11vw, 136px); }
+    .w-full { width: 100%; }
+    .gold { color: var(--accent-ink); }
+
+    .eyebrow {
+      font-family: var(--font-display);
+      font-size: .82rem;
+      font-weight: 600;
+      letter-spacing: .14em;
+      color: var(--accent-ink);
+      display: inline-flex;
+      align-items: center;
+      gap: .75rem;
+    }
+    .eyebrow::before, .eyebrow::after {
+      content: '';
+      width: 6px; height: 6px;
+      background: var(--accent);
+      transform: rotate(45deg);
+    }
+    .display {
+      font-family: var(--font-display);
+      font-weight: 700;
+      line-height: 1.18;
+      color: var(--fg);
+    }
+
+    .orn { display: flex; align-items: center; justify-content: center; gap: .9rem; margin: 1.35rem 0 1.5rem; }
+    .orn::before, .orn::after {
+      content: '';
+      width: clamp(48px, 8vw, 84px); height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(160,120,30,.55));
+    }
+    .orn::after { background: linear-gradient(270deg, transparent, rgba(160,120,30,.55)); }
+    .orn i { width: 7px; height: 7px; background: var(--accent); transform: rotate(45deg); flex: none; }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: .6rem;
+      padding: .95rem 2.1rem;
+      font-size: 1rem; font-weight: 500; letter-spacing: .02em;
+      border-radius: 2px;
+      transition: all .3s ease;
+      white-space: nowrap;
+    }
+    .btn-gold { background: var(--accent); color: #0a0a0a; }
+    .btn-gold:hover { background: oklch(78% 12.5 78); transform: translateY(-2px); box-shadow: 0 16px 36px rgba(190,150,45,.28); }
+    .btn-ghost { border: 1px solid var(--border-strong); color: var(--fg); }
+    .btn-ghost:hover { border-color: var(--accent); color: var(--accent-ink); background: rgba(212,175,55,.05); }
+    .btn-sm { padding: .6rem 1.15rem; font-size: .85rem; }
+
+    .nav {
+      position: fixed; inset: 0 0 auto 0; z-index: 60;
+      border-bottom: 1px solid transparent;
+      transition: all .35s ease;
+    }
+    .nav.scrolled { background: rgba(251,249,244,.86); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-bottom-color: var(--border); }
+    .nav-inner { max-width: 1280px; margin-inline: auto; padding-inline: 24px; height: 78px; display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+    .logo { font-family: var(--font-display); font-weight: 700; font-size: 1.35rem; display: inline-flex; align-items: center; gap: .65rem; color: var(--fg); }
+    .logo-mark {
+      width: 36px; height: 36px; border: 1px solid var(--accent); border-radius: 50%;
+      display: grid; place-items: center; color: var(--accent-ink);
+      font-family: var(--font-display); font-size: 1.05rem; line-height: 1;
+      background: rgba(255,255,255,.55);
+    }
+    .nav-links { display: flex; gap: 2.4rem; }
+    .nav-links a { font-size: .95rem; color: var(--muted); transition: color .25s; position: relative; }
+    .nav-links a:hover { color: var(--fg); }
+    .nav-links a::after {
+      content: ''; position: absolute; bottom: -6px; inset-inline-start: 0;
+      width: 0; height: 1px; background: var(--accent); transition: width .3s;
+    }
+    .nav-links a:hover::after { width: 100%; }
+    .nav-cta { display: flex; align-items: center; gap: .9rem; }
+    .cart-btn {
+      position: relative; width: 46px; height: 46px; display: grid; place-items: center;
+      border: 1px solid var(--border-strong); border-radius: 50%; transition: all .25s; color: var(--fg);
+      background: rgba(255,255,255,.5);
+    }
+    .cart-btn:hover { border-color: var(--accent); color: var(--accent-ink); }
+    .cart-count {
+      position: absolute; top: -6px; inset-inline-end: -6px;
+      min-width: 20px; height: 20px; padding: 0 5px; border-radius: 99px;
+      background: var(--accent); color: #0a0a0a;
+      font-size: .7rem; font-weight: 600; line-height: 20px; text-align: center;
+    }
+    .menu-btn { width: 46px; height: 46px; display: none; place-items: center; border: 1px solid var(--border-strong); border-radius: 50%; color: var(--fg); background: rgba(255,255,255,.5); }
+    .mobile-menu {
+      position: fixed; inset: 78px 0 auto 0; z-index: 59;
+      background: rgba(251,249,244,.97); border-bottom: 1px solid var(--border);
+      padding: .6rem 24px 1.4rem;
+      transform: translateY(-12px); opacity: 0; pointer-events: none; transition: all .3s ease;
+    }
+    .mobile-menu.open { opacity: 1; transform: none; pointer-events: auto; }
+    .mobile-menu a { display: block; padding: .85rem 0; border-bottom: 1px solid var(--gold-tint); font-size: 1.05rem; color: var(--fg); }
+
+    .hero { position: relative; min-height: 100svh; display: flex; align-items: center; overflow: hidden; padding-top: 120px; padding-bottom: 64px; }
+    .hero-bg { position: absolute; inset: 0; pointer-events: none; }
+    .hero-bg .glow {
+      position: absolute; inset: 0;
+      background:
+        radial-gradient(940px 620px at 50% 18%, rgba(212,175,55,.16), transparent 62%),
+        radial-gradient(760px 520px at 85% 82%, rgba(212,175,55,.07), transparent 55%),
+        linear-gradient(180deg, #fbf9f4, #f5f0e6);
+    }
+    .hero-bg .grain {
+      position: absolute; inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E");
+      opacity: .06; mix-blend-mode: multiply;
+    }
+    .hero-bg .photo {
+      position: absolute; inset: 0;
+      background-image: url("https://images.unsplash.com/photo-1547887538-e3a2f32cb1cc?q=80&w=1800&auto=format&fit=crop");
+      background-size: cover; background-position: center 40%;
+      opacity: .45;
+      mask-image: linear-gradient(180deg, transparent 0%, #000 24%, #000 66%, transparent 100%);
+      -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 24%, #000 66%, transparent 100%);
+    }
+    .hero-frame { position: absolute; inset: 20px; border: 1px solid rgba(150,110,20,.22); pointer-events: none; }
+    .hero-frame::after { content: ''; position: absolute; inset: 7px; border: 1px solid rgba(150,110,20,.10); }
+    .hero-watermark {
+      position: absolute; inset-inline-end: 3%; bottom: -5%;
+      font-family: var(--font-display); font-weight: 800;
+      font-size: clamp(180px, 26vw, 360px); line-height: 1;
+      color: transparent; -webkit-text-stroke: 1px rgba(150,110,20,.12);
+      pointer-events: none;
+    }
+    .hero-inner { position: relative; width: 100%; max-width: 1280px; margin-inline: auto; padding-inline: 24px; text-align: center; }
+    .hero h1 { font-size: clamp(3rem, 8vw, 6.4rem); margin: 1.2rem 0 1.4rem; }
+    .hero h1 .gold { color: var(--accent-ink); font-weight: 600; }
+    .hero .lead { max-width: 52ch; margin-inline: auto; color: var(--muted); font-size: clamp(1.05rem, 1.6vw, 1.22rem); font-weight: 300; }
+    .hero-cta { display: flex; gap: 1rem; justify-content: center; margin-top: 2.6rem; flex-wrap: wrap; }
+    .hero-values { display: flex; justify-content: center; gap: 0; margin-top: 4rem; flex-wrap: wrap; }
+    .hero-values div { text-align: center; padding-inline: 2.4rem; border-inline-start: 1px solid var(--border); }
+    .hero-values div:first-child { border-inline-start: 0; }
+    .hero-values strong { display: block; font-family: var(--font-display); font-weight: 600; font-size: 1.05rem; color: var(--accent-ink); }
+    .hero-values span { font-size: .8rem; color: var(--muted); }
+
+    .about { background: linear-gradient(180deg, var(--bg), #f4efe3); position: relative; }
+    .about-grid { display: grid; grid-template-columns: 1.05fr .95fr; gap: clamp(2rem, 5vw, 5rem); align-items: center; }
+    .about-copy h2 { font-size: clamp(2rem, 4vw, 3.2rem); margin: 1.1rem 0 1.5rem; }
+    .about-copy h2 .gold { font-weight: 600; }
+    .about-copy p { color: var(--muted); max-width: 60ch; margin-bottom: 1rem; }
+    .about-quote { border-top: 1px solid var(--border-strong); margin-top: 1.7rem; padding-top: 1.15rem; font-family: var(--font-display); font-size: 1.18rem; color: var(--accent-ink); display: flex; align-items: flex-start; gap: .8rem; }
+    .about-quote::before { content: ''; width: 8px; height: 8px; background: var(--accent); transform: rotate(45deg); flex: none; margin-top: .55rem; }
+    .about-visual .frame {
+      position: relative; overflow: hidden; border: 1px solid var(--border-strong);
+      background: linear-gradient(180deg, #faf6ec, #f0e9da);
+    }
+    .about-visual .frame::after {
+      content: ''; position: absolute; inset: 10px; border: 1px solid rgba(150,110,20,.16); pointer-events: none; z-index: 1;
+    }
+    .about-visual .frame img { width: 100%; height: clamp(300px, 36vw, 420px); object-fit: cover; display: block; }
+    .av-cap { padding: 1.1rem 1.4rem; text-align: center; font-size: .8rem; letter-spacing: .1em; color: var(--muted); border-top: 1px solid var(--gold-tint); margin: 0; }
+
+    .collection-head { text-align: center; max-width: 620px; margin-inline: auto; }
+    .collection-head h2 { font-size: clamp(2rem, 4vw, 3.2rem); margin: 1.1rem 0 .8rem; }
+    .collection-head p { color: var(--muted); }
+    .filters { display: flex; flex-wrap: wrap; justify-content: center; gap: .6rem; margin: 2.8rem 0 3rem; }
+    .filters button { padding: .55rem 1.5rem; border: 1px solid var(--border); border-radius: 99px; font-size: .9rem; color: var(--muted); transition: all .25s; background: var(--surface); }
+    .filters button:hover { color: var(--fg); border-color: var(--border-strong); }
+    .filters button.active { background: var(--accent); border-color: var(--accent); color: #0a0a0a; font-weight: 500; }
+    .grid-prods { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(1.2rem, 2.4vw, 1.8rem); }
+    .empty-note { grid-column: 1 / -1; text-align: center; color: var(--muted); padding: 3rem 0; }
+
+    .card {
+      background: var(--surface); border: 1px solid var(--border);
+      display: flex; flex-direction: column; cursor: pointer; position: relative;
+      transition: all .35s ease;
+    }
+    .card:hover { border-color: var(--border-strong); transform: translateY(-6px); box-shadow: 0 26px 60px rgba(130,100,40,.14); }
+    .art {
+      position: relative; overflow: hidden;
+      height: clamp(250px, 32vh, 330px);
+      background:
+        radial-gradient(340px 260px at 50% 28%, rgba(212,175,55,.18), transparent 62%),
+        linear-gradient(180deg, #faf7ee, #efe8d8);
+      display: grid; place-items: center;
+    }
+    .art svg { display: none; width: auto; height: 62%; color: var(--accent-ink); position: relative; z-index: 1; margin-inline: auto; }
+    .art > img {
+      position: absolute; inset: 0; width: 100%; height: 100%;
+      object-fit: cover; display: block;
+    }
+    .art.noimg > img { display: none; }
+    .art.noimg > svg { display: block; }
+    .art[data-v="b"] > svg { height: 55%; }
+    .art::after {
+      content: attr(data-letter);
+      position: absolute; inset-inline-start: 7%; bottom: -16%;
+      font-family: var(--font-display); font-weight: 800;
+      font-size: 11rem; line-height: 1;
+      color: transparent; -webkit-text-stroke: 1px rgba(150,110,20,.14);
+      pointer-events: none;
+    }
+    .art .fav {
+      position: absolute; top: 14px; inset-inline-start: 14px; z-index: 3;
+      width: 40px; height: 40px; border-radius: 50%;
+      background: rgba(255,255,255,.72); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+      border: 1px solid var(--border);
+      display: grid; place-items: center; color: var(--muted); transition: all .25s;
+    }
+    .art .fav:hover { color: var(--accent-ink); border-color: var(--accent); }
+    .art .fav.on { color: var(--accent-ink); border-color: var(--accent); }
+    .art .fav.on svg { fill: currentColor; }
+    .art .fav svg { position: static; width: 18px; height: 18px; }
+    .art .badge {
+      position: absolute; top: 14px; inset-inline-end: 14px; z-index: 3;
+      font-size: .66rem; letter-spacing: .12em;
+      padding: .34rem .75rem;
+      border: 1px solid var(--border-strong); color: var(--accent-ink);
+      background: rgba(255,255,255,.72); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+    }
+    .art .conc {
+      position: absolute; bottom: 12px; inset-inline-start: 12px; z-index: 3;
+      font-family: var(--font-display); font-size: .72rem; letter-spacing: .18em; color: var(--accent-ink);
+    }
+    .card-body { padding: 1.3rem 1.4rem 1.4rem; display: flex; flex-direction: column; gap: .45rem; flex: 1; }
+    .card-body h3 { font-family: var(--font-display); font-weight: 700; font-size: 1.2rem; line-height: 1.35; }
+    .card-body .brand { font-size: .78rem; color: var(--muted); letter-spacing: .02em; }
+    .card-foot { display: flex; align-items: center; justify-content: space-between; gap: .8rem; margin-top: auto; padding-top: .7rem; border-top: 1px solid var(--gold-tint); }
+    .price { font-family: var(--font-display); font-weight: 700; color: var(--accent-ink); font-size: 1.15rem; white-space: nowrap; }
+    .add { display: inline-flex; align-items: center; gap: .45rem; font-size: .85rem; border: 1px solid var(--border); padding: .55rem .95rem; transition: all .25s; background: transparent; }
+    .add:hover { border-color: var(--accent); color: #0a0a0a; background: var(--accent); }
+    .add svg { width: 16px; height: 16px; }
+
+    .reviews { background: radial-gradient(900px 420px at 50% 0%, rgba(212,175,55,.10), transparent 62%); }
+    .reviews-head { text-align: center; margin-bottom: 3.2rem; }
+    .reviews-head h2 { font-size: clamp(2rem, 4vw, 3.2rem); margin-top: 1.1rem; }
+    .grid-revs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.4rem; }
+    .rev { background: var(--surface); border: 1px solid var(--border); padding: 1.7rem 1.5rem; display: flex; flex-direction: column; gap: 1rem; }
+    .rev .stars { display: flex; gap: .15rem; color: var(--accent); }
+    .rev .stars svg { width: 16px; height: 16px; }
+    .rev p { color: var(--muted); font-size: .95rem; flex: 1; }
+    .rev .who { display: flex; align-items: center; gap: .85rem; }
+    .rev .av { width: 46px; height: 46px; border-radius: 50%; border: 1px solid var(--accent); background: rgba(212,175,55,.12); display: grid; place-items: center; font-family: var(--font-display); color: var(--accent-ink); font-size: .95rem; }
+    .rev .who strong { display: block; font-size: .95rem; }
+    .rev .who span { font-size: .76rem; color: var(--muted); }
+
+    footer { background: oklch(21% 0.02 55); border-top: 1px solid var(--border-strong); color: var(--fg); }
+    footer .logo, footer h4 { color: var(--accent-soft); }
+    .footer-grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1.1fr; gap: 2.6rem; padding-block: 4.2rem 3.4rem; }
+    .footer-col h4 { font-family: var(--font-display); font-size: 1.05rem; font-weight: 700; margin-bottom: 1.3rem; }
+    .footer-col p { color: oklch(70% 0.02 60); font-size: .9rem; max-width: 34ch; }
+    .footer-col ul { display: flex; flex-direction: column; gap: .75rem; }
+    .footer-col a, .footer-col li { color: oklch(70% 0.02 60); font-size: .9rem; transition: color .2s; }
+    .footer-col a:hover { color: var(--accent); }
+    .socials { display: flex; gap: .7rem; }
+    .socials a { width: 44px; height: 44px; border: 1px solid rgba(212,175,55,.35); border-radius: 50%; display: grid; place-items: center; color: oklch(75% 0.02 60); transition: all .25s; }
+    .socials a:hover { color: var(--accent); border-color: var(--accent); }
+    .socials svg { width: 20px; height: 20px; }
+    .footer-bottom { border-top: 1px solid rgba(212,175,55,.2); padding-block: 1.5rem; display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; color: oklch(66% 0.02 60); font-size: .82rem; }
+
+    .overlay { position: fixed; inset: 0; background: rgba(45,34,18,.5); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); z-index: 70; opacity: 0; pointer-events: none; transition: opacity .3s; }
+    .overlay.show { opacity: 1; pointer-events: auto; }
+
+    .modal {
+      position: fixed; top: 50%; left: 50%; z-index: 80;
+      transform: translate(-50%, -50%) translateY(16px);
+      width: min(940px, calc(100% - 32px));
+      max-height: calc(100svh - 40px); overflow: auto;
+      background: var(--surface); border: 1px solid var(--border-strong);
+      box-shadow: 0 40px 100px rgba(80,55,20,.22);
+      opacity: 0; pointer-events: none; transition: all .3s ease;
+    }
+    .modal.show { opacity: 1; pointer-events: auto; transform: translate(-50%, -50%); }
+    .modal-close { width: 42px; height: 42px; border-radius: 50%; border: 1px solid var(--border); display: grid; place-items: center; color: var(--muted); transition: all .25s; background: var(--surface); }
+    .modal-close:hover { color: var(--accent-ink); border-color: var(--accent); }
+    .modal-close svg { width: 18px; height: 18px; }
+    .modal-grid { display: grid; grid-template-columns: 1fr 1fr; }
+    .modal-art {
+      position: relative; display: grid; place-items: center; padding: 0;
+      background:
+        radial-gradient(360px 280px at 50% 30%, rgba(212,175,55,.2), transparent 65%),
+        linear-gradient(180deg, #faf6ec, #efe8d8);
+    }
+    .modal-art::after {
+      content: ''; position: absolute; inset: 10px; border: 1px solid rgba(150,110,20,.14); pointer-events: none;
+    }
+    .modal-art > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    .modal-art > svg { display: none; height: clamp(240px, 34vh, 360px); width: auto; color: var(--accent-ink); }
+    .modal-art.noimg > img { display: none; }
+    .modal-art.noimg > svg { display: block; }
+    .modal-info { padding: 2.2rem 2.2rem 2.4rem; display: flex; flex-direction: column; gap: 1.05rem; }
+    .modal-info h3 { font-size: 1.9rem; margin: .3rem 0 .1rem; }
+    .m-desc { color: var(--muted); font-size: .95rem; }
+    .badge-s { display: inline-block; border: 1px solid var(--border-strong); color: var(--accent-ink); font-size: .72rem; letter-spacing: .16em; padding: .28rem .7rem; }
+    .notes { display: grid; grid-template-columns: repeat(3, 1fr); gap: .9rem; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); padding-block: 1.05rem; }
+    .notes h5 { font-size: .74rem; letter-spacing: .1em; color: var(--accent-ink); font-weight: 600; margin-bottom: .35rem; }
+    .notes h5 i { font-style: normal; font-size: .62rem; letter-spacing: .18em; color: var(--muted); margin-inline-start: .3rem; }
+    .notes p { font-size: .82rem; color: var(--muted); line-height: 1.6; }
+    .m-label { font-size: .74rem; letter-spacing: .1em; color: var(--muted); margin-bottom: .55rem; font-weight: 500; }
+    .sizes { display: flex; gap: .7rem; }
+    .size { flex: 1; border: 1px solid var(--border); padding: .8rem .6rem; text-align: center; transition: all .25s; color: var(--muted); background: var(--surface); }
+    .size:hover { border-color: var(--border-strong); }
+    .size.active { border-color: var(--accent); color: var(--accent-ink); background: rgba(212,175,55,.08); }
+    .size strong { display: block; font-family: var(--font-display); font-size: 1rem; font-weight: 600; }
+    .size span { font-size: .78rem; }
+    .qty-row { display: flex; align-items: flex-end; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+    .qty { display: inline-flex; align-items: center; border: 1px solid var(--border); }
+    .qty button { width: 40px; height: 40px; display: grid; place-items: center; color: var(--muted); transition: all .2s; }
+    .qty button:hover { color: var(--accent-ink); }
+    .qty span { min-width: 46px; text-align: center; font-family: var(--font-display); font-weight: 600; }
+    .qty svg { width: 16px; height: 16px; }
+    .m-price { font-family: var(--font-display); font-weight: 700; color: var(--accent-ink); font-size: 1.7rem; line-height: 1.1; }
+
+    .drawer {
+      position: fixed; top: 0; bottom: 0; right: 0; z-index: 80;
+      width: min(430px, 100%);
+      background: var(--surface); border-left: 1px solid var(--border);
+      transform: translateX(calc(100% + 40px));
+      transition: transform .4s cubic-bezier(.22, 1, .36, 1);
+      display: flex; flex-direction: column;
+      box-shadow: -30px 0 80px rgba(80,55,20,.16);
+    }
+    .drawer.open { transform: none; }
+    .drawer-head { padding: 1.3rem 1.5rem; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; }
+    .drawer-head h3 { font-family: var(--font-display); font-weight: 700; font-size: 1.3rem; }
+    .drawer-body { flex: 1; overflow: auto; padding: 1.2rem 1.5rem; display: flex; flex-direction: column; gap: 1.1rem; }
+    .line { display: flex; gap: 1rem; align-items: center; padding-bottom: 1.1rem; border-bottom: 1px solid var(--gold-tint); }
+    .line-art { width: 62px; height: 72px; flex: none; background: linear-gradient(180deg, #faf6ec, #efe8d8); border: 1px solid var(--border); display: grid; place-items: center; color: var(--accent-ink); overflow: hidden; }
+    .line-art img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .line-art svg { width: 58%; height: auto; display: none; }
+    .line-art.noimg img { display: none; }
+    .line-art.noimg svg { display: block; }
+    .line-info { flex: 1; min-width: 0; }
+    .line-info h4 { font-family: var(--font-display); font-weight: 600; font-size: .95rem; }
+    .line-info p { font-size: .76rem; color: var(--muted); margin: .1rem 0 .25rem; }
+    .line-price { color: var(--accent-ink); font-family: var(--font-display); font-weight: 600; font-size: .9rem; }
+    .line .qty button { width: 30px; height: 30px; }
+    .line-remove { width: 34px; height: 34px; display: grid; place-items: center; color: var(--muted); transition: all .2s; flex: none; }
+    .line-remove:hover { color: var(--danger); }
+    .line-remove svg { width: 16px; height: 16px; }
+    .drawer-foot { padding: 1.2rem 1.5rem 1.5rem; border-top: 1px solid var(--border); }
+    .total-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; }
+    .total-row span { color: var(--muted); font-size: .85rem; }
+    .total-row strong { font-family: var(--font-display); font-size: 1.35rem; color: var(--accent-ink); }
+    .drawer-empty { margin: auto; text-align: center; color: var(--muted); display: flex; flex-direction: column; gap: 1.1rem; align-items: center; padding: 2.5rem 1rem; }
+    .drawer-empty > svg { width: 46px; height: 46px; color: var(--accent); }
+    .checkout-ok { margin: auto; text-align: center; display: flex; flex-direction: column; gap: 1.1rem; align-items: center; padding: 2.5rem 1rem; }
+    .checkout-ok .seal { width: 88px; height: 88px; border-radius: 50%; border: 1px solid var(--accent); display: grid; place-items: center; color: var(--accent-ink); }
+    .checkout-ok .seal svg { width: 40px; height: 40px; }
+    .checkout-ok p { color: var(--muted); font-size: .92rem; max-width: 30ch; }
+
+    .toast {
+      position: fixed; bottom: 28px; left: 50%; z-index: 90;
+      transform: translateX(-50%) translateY(20px);
+      background: #fbf8f0; border: 1px solid var(--border-strong);
+      box-shadow: 0 18px 50px rgba(80,55,20,.18);
+      padding: .9rem 1.6rem; display: flex; align-items: center; gap: .7rem;
+      font-size: .9rem; opacity: 0; pointer-events: none; transition: all .35s ease;
+      max-width: calc(100% - 32px);
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%); }
+    .toast svg { color: var(--accent-ink); width: 18px; height: 18px; flex: none; }
+
+    .reveal { opacity: 0; transform: translateY(28px); transition: opacity .8s ease, transform .8s ease; }
+    .reveal.in { opacity: 1; transform: none; }
+    .d1 { transition-delay: .08s; }
+    .d2 { transition-delay: .16s; }
+    .d3 { transition-delay: .24s; }
+    .d4 { transition-delay: .32s; }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .reveal { opacity: 1; transform: none; transition: none; }
+    }
+
+    @media (max-width: 1024px) {
+      .grid-prods { grid-template-columns: repeat(2, 1fr); }
+      .grid-revs { grid-template-columns: repeat(2, 1fr); }
+      .about-grid { grid-template-columns: 1fr; gap: 2.6rem; }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+      .hero-values div { padding-inline: 1.6rem; }
+    }
+    @media (max-width: 760px) {
+      .nav-links { display: none; }
+      .menu-btn { display: grid; }
+      .modal-grid { grid-template-columns: 1fr; }
+      .modal-art { min-height: 260px; }
+      .hero-frame { inset: 12px; }
+    }
+    @media (max-width: 620px) {
+      .grid-prods { grid-template-columns: 1fr; }
+      .grid-revs { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr; gap: 2.2rem; }
+      .hero-values { gap: 1.4rem; }
+      .hero-values div { padding-inline: 0; border-inline-start: 0; }
+      .notes { grid-template-columns: 1fr; }
+    }
+  </style>
+  <noscript><style>.reveal{opacity:1;transform:none}</style></noscript>
+</head>
+<body>
+
+  <svg aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden">
+    <symbol id="s-a" viewBox="0 0 120 200">
+      <g fill="none" stroke="currentColor" stroke-width="1.6">
+        <rect x="44" y="6" width="32" height="28" rx="5"/>
+        <rect x="52" y="34" width="16" height="22"/>
+        <rect x="28" y="56" width="64" height="133" rx="15"/>
+      </g>
+      <rect x="38" y="72" width="44" height="104" rx="9" fill="rgba(212,175,55,.22)"/>
+      <path d="M33 88l4 6" stroke="rgba(255,255,255,.9)" stroke-width="3" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="s-b" viewBox="0 0 120 200">
+      <g fill="none" stroke="currentColor" stroke-width="1.6">
+        <rect x="46" y="6" width="28" height="26" rx="5"/>
+        <rect x="54" y="32" width="12" height="14"/>
+        <ellipse cx="60" cy="120" rx="34" ry="50"/>
+      </g>
+      <ellipse cx="60" cy="122" rx="20" ry="34" fill="rgba(212,175,55,.22)"/>
+      <path d="M44 100l3 6" stroke="rgba(255,255,255,.9)" stroke-width="3" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="s-c" viewBox="0 0 120 200">
+      <g fill="none" stroke="currentColor" stroke-width="1.6">
+        <rect x="46" y="4" width="28" height="34" rx="4"/>
+        <rect x="54" y="38" width="12" height="18"/>
+        <rect x="36" y="56" width="48" height="140" rx="12"/>
+      </g>
+      <rect x="45" y="68" width="30" height="118" rx="8" fill="rgba(212,175,55,.22)"/>
+      <path d="M41 88l3 5" stroke="rgba(255,255,255,.9)" stroke-width="3" stroke-linecap="round"/>
+    </symbol>
+  </svg>
+
+  <header class="nav" id="nav" data-od-id="nav">
+    <div class="nav-inner">
+      <a class="logo" href="#home" aria-label="عبير الفخامة — الصفحة الرئيسية">
+        <span class="logo-mark">ع</span>
+        <span>عبير الفخامة</span>
+      </a>
+      <nav class="nav-links" aria-label="التنقل الرئيسي">
+        <a href="#home">الرئيسية</a>
+        <a href="#collection">المجموعة</a>
+        <a href="#about">عنا</a>
+        <a href="#contact">تواصل</a>
+      </nav>
+      <div class="nav-cta">
+        <button class="cart-btn" id="cart-open" aria-label="فتح سلة التسوق">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" width="20" height="20"><path d="M6.2 7.5h11.6l1.1 13.2H5.1z"/><path d="M9.2 10V6.4a2.8 2.8 0 0 1 5.6 0V10"/></svg>
+          <span class="cart-count" id="cart-count" style="display:none">0</span>
+        </button>
+        <button class="menu-btn" id="menu-btn" aria-label="فتح القائمة">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" width="20" height="20"><path d="M4 7h16M4 12h16M4 17h10"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+  <div class="mobile-menu" id="mobile-menu">
+    <a href="#home">الرئيسية</a>
+    <a href="#collection">المجموعة</a>
+    <a href="#about">عنا</a>
+    <a href="#contact">تواصل</a>
+  </div>
+
+  <main>
+    <section class="hero" id="home" data-od-id="hero">
+      <div class="hero-bg" aria-hidden="true">
+        <div class="glow"></div>
+        <div class="grain"></div>
+        <div class="photo"></div>
+      </div>
+      <div class="hero-frame" aria-hidden="true"></div>
+      <div class="hero-watermark" aria-hidden="true">عبير</div>
+      <div class="hero-inner">
+        <p class="eyebrow reveal in">دار عطور · الرياض</p>
+        <h1 class="display reveal in d1">عبير <span class="gold">الفخامة</span></h1>
+        <div class="orn reveal in d2" aria-hidden="true"><i></i></div>
+        <p class="lead reveal in d2">تشكيلة منتقاة من أندر العطور الشرقية والغربية — عودٌ وعنبرٌ وورد، تُقدَّم بفخامة تليق بك.</p>
+        <div class="hero-cta reveal in d3">
+          <a href="#collection" class="btn btn-gold">تسوّق المجموعة</a>
+          <a href="#about" class="btn btn-ghost">اكتشف قصتنا</a>
+        </div>
+        <div class="hero-values reveal in d4">
+          <div><strong>توصيل مجاني</strong><span>للطلبات فوق 500 ر.س</span></div>
+          <div><strong>ضمان الأصالة</strong><span>عطور 100% أصلية</span></div>
+          <div><strong>تغليف فاخر</strong><span>جاهز للإهداء</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="about section" id="about" data-od-id="about">
+      <div class="wrap about-grid">
+        <div class="about-copy reveal">
+          <p class="eyebrow">الدار</p>
+          <h2 class="display">فخامةٌ تُروى <span class="gold">عطراً</span></h2>
+          <p>من قلب الرياض، نكتب فصلًا جديدًا في فنّ العطر العربي. ننتقي العود والمسك والعنبر من مصادرها الأصلية، ونتعاون مع أرقى دور العطور العالمية لنقدّم لك تشكيلة لا تجدها إلا عندنا.</p>
+          <p>كل زجاجة تُختبر على الجلد قبل أن تصل إلى يديك — لأن الفخامة ليست اسماً، بل شعور.</p>
+          <div class="about-quote">«العطر بصمةٌ لا تُنسى، ونحن نمنحك أجملها.»</div>
+        </div>
+        <div class="about-visual reveal d2">
+          <div class="frame">
+            <img src="https://images.unsplash.com/photo-1572695157366-5e585ab2b69f?q=80&w=1000&auto=format&fit=crop" alt="زجاجة عود ملكي من عبد الصمد القرشي" loading="lazy" />
+            <p class="av-cap">عود ملكي · عبد الصمد القرشي</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="collection" data-od-id="collection">
+      <div class="wrap">
+        <div class="collection-head reveal">
+          <p class="eyebrow">تشكيلتنا</p>
+          <h2 class="display">اختَر عطرك</h2>
+          <div class="orn" aria-hidden="true"><i></i></div>
+          <p>فلتر حسب الفئة لتصل إلى عطرك المثالي من تشكيلة منتقاة بعناية.</p>
+        </div>
+        <div class="filters" id="filters" data-od-id="filters"></div>
+        <div class="grid-prods" id="grid"></div>
+      </div>
+    </section>
+
+    <section class="reviews section" id="reviews" data-od-id="reviews">
+      <div class="wrap">
+        <div class="reviews-head reveal">
+          <p class="eyebrow">آراء العملاء</p>
+          <h2 class="display">ماذا يقولون عنّا</h2>
+          <div class="orn" aria-hidden="true"><i></i></div>
+        </div>
+        <div class="grid-revs">
+          <div class="rev reveal">
+            <div class="stars" aria-label="تقييم 5 من 5"><svg viewBox="0 0 24 24"><path d="M12 2.9l2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.3 6.8 18.9l1-5.8L3.6 9l5.8-.8z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2.9l2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.3 6.8 18.9l1-5.8L3.6 9l5.8-.8z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2.9l2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.3 6.8 18.9l1-5.8L3.6 9l5.8-.8z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2.9l2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.3 6.8 18.9l1-5.8L3.6 9l5.8-.8z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2.9l2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.3 6.8 18.9l1-5.8L3.6 9l5.8-.8z"/></svg></div>
+            <p>«بلاك أوركيد وصلني بتغليف أفخم من المتوقع، والعطر ثباته خرافي من الصباح حتى المساء.»</p>
+            <div class="who"><span class="av">س</span><span><strong>سارة المطيري</strong><span>عميلة دائمة</span></span></div>
+          </div>
+          <div class="rev reveal d1">
+            <div class="stars" aria-label="تقييم 5 من 5"><svg viewBox="0 0 24 24"><path d="M12 2.9l2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.3 6.8 18.9l1-5.8L3.6 9l5.8-.8z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2.9l2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.3 6.8 18.9l1-5.8L3.6 9l5.8-.8z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2.9l2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.3 6.8 18.9l1-5.8L3.6 9l5.8-.8z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2.9l2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.3 6.8 18.9l1-5.8L3.6 9l5.8-.8z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2.9l2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.3 6.8 18.9l1-5.8L3.6 9l5.8-.8z"/></svg></div>
+            <p>«عود ملكي تجربة شرقية أصيلة، والتعامل راقٍ والتوصيل كان أسرع مما توقعت.»</p>
+            <div class="who"><span class="av">خ</span><span><strong>خالد العتيبي</strong><span>رجل أعمال</span></span></div>
+          </div>
+          <div class="rev reveal d2">
+            <div class="stars" aria-label="تقييم 5 من 5"><svg viewBox="0 0 24 24"><path d="M12 2.9l2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.3 6.8 18.9l1-5.8L3.6 9l5.8-.8z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2.9l2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.3 6.8 18.9l1-5.8L3.6 9l5.8-.8z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2.9l2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.3 6.8 18.9l1-5.8L3.6 9l5.8-.8z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2.9l2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.3 6.8 18.9l1-5.8L3.6 9l5.8-.8z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2.9l2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.3 6.8 18.9l1-5.8L3.6 9l5.8-.8z"/></svg></div>
+            <p>«أفضل متجر عطور تعاملت معه، الاختيارات مدروسة والتغليف يليق بالإهداء.»</p>
+            <div class="who"><span class="av">ن</span><span><strong>نورة القحطاني</strong><span>مصمّمة</span></span></div>
+          </div>
+          <div class="rev reveal d3">
+            <div class="stars" aria-label="تقييم 4 من 5"><svg viewBox="0 0 24 24"><path d="M12 2.9l2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.3 6.8 18.9l1-5.8L3.6 9l5.8-.8z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2.9l2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.3 6.8 18.9l1-5.8L3.6 9l5.8-.8z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2.9l2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.3 6.8 18.9l1-5.8L3.6 9l5.8-.8z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2.9l2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.3 6.8 18.9l1-5.8L3.6 9l5.8-.8z"/></svg><svg viewBox="0 0 24 24" fill="rgba(212,175,55,.22)"><path d="M12 2.9l2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.3 6.8 18.9l1-5.8L3.6 9l5.8-.8z"/></svg></div>
+            <p>«سانتال 33 أصلي مية بالمية، وخدمة العملاء ردّت عليّ بأدب واحترافية.»</p>
+            <div class="who"><span class="av">ع</span><span><strong>عبدالله الشمري</strong><span>مستشار</span></span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="contact" data-od-id="footer">
+    <div class="wrap footer-grid">
+      <div class="footer-col">
+        <a class="logo" href="#home"><span class="logo-mark">ع</span>عبير الفخامة</a>
+        <p style="margin-top:1.1rem">دار عطور سعودية تقدّم أندر العطور الشرقية والغربية، بتجربة شراء فاخرة وخدمة تُحفظ بالذكر.</p>
+      </div>
+      <div class="footer-col">
+        <h4>روابط سريعة</h4>
+        <ul>
+          <li><a href="#home">الرئيسية</a></li>
+          <li><a href="#collection">المجموعة</a></li>
+          <li><a href="#about">نبذة عنا</a></li>
+          <li><a href="#reviews">آراء العملاء</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>خدمة العملاء</h4>
+        <ul>
+          <li>سياسة الشحن والتوصيل</li>
+          <li>الاستبدال والاسترجاع</li>
+          <li>الأسئلة الشائعة</li>
+          <li>متابعة حالة الطلب</li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>تابعنا</h4>
+        <div class="socials">
+          <a href="#" aria-label="إنستغرام"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></a>
+          <a href="#" aria-label="إكس"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 3h3.2l-7 8 8.2 10h-6.4l-5-6.6L4.4 21H1.2l7.5-8.6L.8 3h6.6l4.5 6L17.5 3zm-1.1 16h1.8L6.8 4.9H4.9L16.4 19z"/></svg></a>
+          <a href="#" aria-label="تيك توك"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.6 3c.4 2.1 1.8 3.6 3.9 3.9v3c-1.5 0-2.9-.5-3.9-1.3v6.4a6 6 0 1 1-6-6c.3 0 .7 0 1 .1v3.1a3 3 0 1 0 2 2.8V3h3z"/></svg></a>
+          <a href="#" aria-label="واتساب"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3zm0 1.6a7.4 7.4 0 1 1-3.8 13.7l-.3-.2-2.7.7.7-2.7-.2-.3A7.4 7.4 0 0 1 12 4.6z"/></svg></a>
+        </div>
+        <ul style="margin-top:1.3rem">
+          <li>+966 55 123 4567</li>
+          <li>hello@abeer-alfakhama.com</li>
+          <li>الرياض · المملكة العربية السعودية</li>
+        </ul>
+      </div>
+    </div>
+    <div class="wrap footer-bottom">
+      <span>© 2026 عبير الفخامة — جميع الحقوق محفوظة.</span>
+      <span>صُنع بحبٍ في الرياض</span>
+    </div>
+  </footer>
+
+  <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="m-name">
+    <div style="position:absolute;top:16px;inset-inline-end:16px;z-index:5">
+      <button class="modal-close" id="m-close" aria-label="إغلاق">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+    <div class="modal-grid">
+      <div class="modal-art" id="m-art"></div>
+      <div class="modal-info">
+        <div>
+          <p class="eyebrow" id="m-brand"></p>
+          <h3 class="display" id="m-name"></h3>
+          <span class="badge-s" id="m-conc"></span>
+        </div>
+        <p class="m-desc" id="m-desc"></p>
+        <div class="notes">
+          <div><h5>المقدمة<i>TOP</i></h5><p id="m-top"></p></div>
+          <div><h5>القلب<i>HEART</i></h5><p id="m-heart"></p></div>
+          <div><h5>القاعدة<i>BASE</i></h5><p id="m-base"></p></div>
+        </div>
+        <div>
+          <p class="m-label">السعة</p>
+          <div class="sizes" id="m-sizes"></div>
+        </div>
+        <div class="qty-row">
+          <div>
+            <p class="m-label">الكمية</p>
+            <div class="qty">
+              <button type="button" id="m-qminus" aria-label="إنقاص الكمية"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 12h14"/></svg></button>
+              <span id="m-qty">1</span>
+              <button type="button" id="m-qplus" aria-label="زيادة الكمية"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 5v14M5 12h14"/></svg></button>
+            </div>
+          </div>
+          <div>
+            <p class="m-label">السعر</p>
+            <div class="m-price" id="m-price"></div>
+          </div>
+        </div>
+        <button type="button" class="btn btn-gold w-full" id="m-add">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" width="18" height="18"><path d="M6.2 7.5h11.6l1.1 13.2H5.1z"/><path d="M9.2 10V6.4a2.8 2.8 0 0 1 5.6 0V10"/></svg>
+          أضف للسلة
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="drawer" id="drawer" role="dialog" aria-modal="true" aria-label="سلة التسوق">
+    <div class="drawer-head">
+      <h3>سلة التسوق</h3>
+      <button class="modal-close" id="drawer-close" aria-label="إغلاق السلة">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+    <div class="drawer-body" id="drawer-body"></div>
+    <div class="drawer-foot">
+      <div class="total-row"><span>الإجمالي</span><strong id="cart-total">0 ر.س</strong></div>
+      <button type="button" class="btn btn-gold w-full" id="checkout">إتمام الطلب</button>
+    </div>
+  </div>
+
+  <div class="overlay" id="overlay"></div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    var PRODUCTS = [
+      { id:1, name:'بلاك أوركيد', brand:'توم فورد', conc:'EDP', variant:'a', letter:'ب', img:'https://images.unsplash.com/photo-1615634260167-c8cdede054de?q=80&auto=format&fit=crop', badge:'الأكثر مبيعاً', cats:['نسائي','زهرية'], sizes:[{ml:50,price:980},{ml:100,price:1650}],
+        desc:'رمز الفخامة المطلقة: أوركيد أسود غامض يلتقي الفانيليا والكشمير في تركيبة مسائية لا تُنسى.',
+        notes:{top:'برغموت · هيل', heart:'أوركيد سوداء · لوتس', base:'فانيليا · باتشولي · خشب الصندل'} },
+      { id:2, name:'سانتال 33', brand:'لو لابو', conc:'EDP', variant:'c', letter:'س', img:'https://images.unsplash.com/photo-1588405748880-12d1d2a59f75?q=80&auto=format&fit=crop', badge:'جديد', cats:['يونيسكس'], sizes:[{ml:50,price:1150},{ml:100,price:1950}],
+        desc:'خشب الصندل الرمادي بلمسة جلدية مدخّنة — عطر مميّز لأصحاب الذوق الهادئ.',
+        notes:{top:'خشب الصندل · هيل', heart:'بنفسج · قزحية', base:'جلد · أخشاب · عنبر'} },
+      { id:3, name:'عود سيوف', brand:'الحرمنين', conc:'EDP', variant:'a', letter:'ع', img:'https://images.unsplash.com/photo-1619994403073-2cec844b8e63?q=80&auto=format&fit=crop', cats:['رجالي','عود'], sizes:[{ml:60,price:620},{ml:100,price:980}],
+        desc:'عود كمبودي نقي يتوّجه الزعفران والورد — حضور شرقي فخم يليق بالمناسبات الكبرى.',
+        notes:{top:'زعفران · برغموت', heart:'ورد دمشقي · عود', base:'عنبر · مسك · أخشاب'} },
+      { id:4, name:'باخور العنبر', brand:'عبد الصمد القرشي', conc:'بخور', variant:'b', letter:'ب', img:'https://images.unsplash.com/photo-1563170351-be82bc888aa4?q=80&auto=format&fit=crop', cats:['عود','شرقية'], sizes:[{ml:40,price:380},{ml:80,price:690}],
+        desc:'بخور عنبري حلو الفوحان يتفجّر بالدفء — قطعة فنية تملأ مجلسك عبقًا.',
+        notes:{top:'عنبر · فانيليا', heart:'لبان · عود', base:'صندل · عسل · جاوي'} },
+      { id:5, name:'عود ملكي', brand:'عبد الصمد القرشي', conc:'EDP', variant:'a', letter:'ع', img:'https://images.unsplash.com/photo-1572695157366-5e585ab2b69f?q=80&auto=format&fit=crop', badge:'الأكثر طلباً', cats:['رجالي','عود'], sizes:[{ml:50,price:890},{ml:100,price:1490}],
+        desc:'مزيج ملكي من أجود أنواع العود الهندي مع ورد الطائف — فخامة تتناقلها الأجيال.',
+        notes:{top:'ورد طائفي · برغموت', heart:'عود هندي · قرفة', base:'مسك · عنبر · صندل'} },
+      { id:6, name:'نيرولي بورتوفينو', brand:'توم فورد', conc:'EDT', variant:'c', letter:'ن', img:'https://images.unsplash.com/photo-1523293182086-7651a899d37f?q=80&auto=format&fit=crop', cats:['نسائي','زهرية'], sizes:[{ml:50,price:820},{ml:100,price:1350}],
+        desc:'انتعاش ساحلي مشرق: نيرولي وبرغموت يلتقيان بحمضيات إيطالية — يومك الأنيق على الريفييرا.',
+        notes:{top:'برغموت · ليمون', heart:'زهر النيرولي · ياسمين', base:'مسك · عنبر'} },
+      { id:7, name:'غوتشي فلورا', brand:'غوتشي', conc:'EDP', variant:'a', letter:'غ', img:'https://images.unsplash.com/photo-1541643600914-78b084683601?q=80&auto=format&fit=crop', cats:['نسائي','زهرية'], sizes:[{ml:50,price:640},{ml:100,price:1050}],
+        desc:'باقة أزهار رومانسية: فاين غاردينيا مع تيير وياسمين — أنوثة مرحة بلمسة فاخرة.',
+        notes:{top:'فاين غاردينيا · برغموت', heart:'تيير · ياسمين', base:'باتشولي · مسك'} },
+      { id:8, name:'سافاج', brand:'ديور', conc:'EDT', variant:'c', letter:'س', img:'https://images.unsplash.com/photo-1587017539504-67cfbddac569?q=80&auto=format&fit=crop', cats:['رجالي'], sizes:[{ml:60,price:570},{ml:100,price:940}],
+        desc:'انفجار منعش من برغموت كالابريا والكمون مع قاعدة عنبرية — حضور ذكوري قوي لا يُخطأ.',
+        notes:{top:'برغموت كالابري · كمون', heart:'لافندر · فلفل أسود', base:'عنبر · فيتيفر'} },
+      { id:9, name:'هونور', brand:'أمواج', conc:'EDP', variant:'b', letter:'ه', img:'https://images.unsplash.com/photo-1548126032-079a0fb0099d?q=80&auto=format&fit=crop', badge:'إصدار محدود', cats:['نسائي','شرقية'], sizes:[{ml:50,price:1350},{ml:100,price:2250}],
+        desc:'تحفة عُمانية: اللبان والياسمين وورد الجوري في تركيبة شرقية نبيلة تكريماً للعطر العربي.',
+        notes:{top:'لبان · فلفل وردي', heart:'ياسمين · ورد الجوري', base:'عود · عنبر · مسك'} }
+    ];
+    var CATS = ['الكل','رجالي','نسائي','يونيسكس','عود','زهرية','شرقية'];
+
+    var ICON = {
+      heart: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21.2l7.8-7.8 1-1a5.5 5.5 0 0 0 0-7.8z"/></svg>',
+      bag: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6.2 7.5h11.6l1.1 13.2H5.1z"/><path d="M9.2 10V6.4a2.8 2.8 0 0 1 5.6 0V10"/></svg>',
+      check: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 13l4 4L19 7"/></svg>',
+      plus: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 5v14M5 12h14"/></svg>',
+      minus: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 12h14"/></svg>',
+      trash: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>'
+    };
+
+    var cart = load('abeer_cart') || [];
+    var favs = load('abeer_favs') || [];
+    var curFilter = 'الكل';
+    var modalOpen = false, drawerOpen = false;
+    var modalState = { id: null, size: null, qty: 1 };
+    var toastTimer = null;
+
+    function $(s, c) { return (c || document).querySelector(s); }
+    function $$(s, c) { return Array.prototype.slice.call((c || document).querySelectorAll(s)); }
+    function load(k) { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } }
+    function save(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+    function fmt(n) { return n.toLocaleString('en-US'); }
+    function priceLabel(n) { return fmt(n) + ' ر.س'; }
+    function getProduct(id) { return PRODUCTS.find(function (p) { return p.id === id; }); }
+
+    function cardHTML(p) {
+      var fav = favs.indexOf(p.id) > -1;
+      return '<article class="card reveal" data-id="' + p.id + '" data-od-id="card-' + p.id + '">' +
+        '<div class="art" data-v="' + p.variant + '" data-letter="' + p.letter + '">' +
+          '<button class="fav' + (fav ? ' on' : '') + '" data-fav="' + p.id + '" aria-label="أضف إلى المفضلة">' + ICON.heart + '</button>' +
+          (p.badge ? '<span class="badge">' + p.badge + '</span>' : '') +
+          '<img src="' + p.img + '&w=720&h=880" alt="' + p.name + '" loading="lazy" onerror="this.closest(\'.art\').classList.add(\'noimg\')">' +
+          '<svg viewBox="0 0 120 200" aria-hidden="true"><use href="#s-' + p.variant + '"/></svg>' +
+          '<span class="conc">' + p.conc + '</span>' +
+        '</div>' +
+        '<div class="card-body">' +
+          '<div><h3>' + p.name + '</h3><span class="brand">' + p.brand + '</span></div>' +
+          '<div class="card-foot">' +
+            '<span class="price">' + priceLabel(p.sizes[0].price) + '</span>' +
+            '<button class="add" data-add="' + p.id + '" aria-label="أضف ' + p.name + ' إلى السلة">' + ICON.bag + '<span>أضف للسلة</span></button>' +
+          '</div>' +
+        '</div>' +
+      '</article>';
+    }
+    function renderCollection() {
+      var list = PRODUCTS.filter(function (p) { return curFilter === 'الكل' || p.cats.indexOf(curFilter) > -1; });
+      var g = $('#grid');
+      if (!list.length) { g.innerHTML = '<p class="empty-note">لا توجد منتجات في هذه الفئة حالياً.</p>'; return; }
+      g.innerHTML = list.map(cardHTML).join('');
+      observeReveals();
+    }
+    function renderFilters() {
+      $('#filters').innerHTML = CATS.map(function (c) {
+        return '<button type="button" class="' + (c === curFilter ? 'active' : '') + '" data-cat="' + c + '">' + c + '</button>';
+      }).join('');
+    }
+
+    var revObserver = null;
+    function observeReveals() {
+      if (!('IntersectionObserver' in window)) { $$('.reveal').forEach(function (el) { el.classList.add('in'); }); return; }
+      if (!revObserver) {
+        revObserver = new IntersectionObserver(function (entries) {
+          entries.forEach(function (en) {
+            if (en.isIntersecting) { en.target.classList.add('in'); revObserver.unobserve(en.target); }
+          });
+        }, { threshold: .12 });
+      }
+      $$('.reveal:not(.in)').forEach(function (el) { revObserver.observe(el); });
+    }
+
+    function toggleFav(id) {
+      var i = favs.indexOf(id);
+      if (i > -1) { favs.splice(i, 1); } else { favs.push(id); }
+      save('abeer_favs', favs);
+      var btn = $('[data-fav="' + id + '"]');
+      if (btn) btn.classList.toggle('on', i === -1);
+      toast(i > -1 ? 'أُزيل من المفضلة' : 'أُضيف إلى المفضلة');
+    }
+
+    function addToCart(id, ml, qty) {
+      var p = getProduct(id); if (!p) return;
+      var key = id + '_' + ml;
+      var line = cart.find(function (l) { return l.key === key; });
+      if (line) { line.qty += qty; } else { cart.push({ key: key, id: id, ml: ml, qty: qty }); }
+      save('abeer_cart', cart);
+      updateBadge(); renderCart();
+      toast('أُضيف «' + p.name + '» إلى السلة');
+    }
+    function updateBadge() {
+      var n = cart.reduce(function (s, l) { return s + l.qty; }, 0);
+      var b = $('#cart-count');
+      if (b) { b.textContent = n; b.style.display = n ? '' : 'none'; }
+    }
+    function linePrice(l) {
+      var p = getProduct(l.id); if (!p) return 0;
+      var s = p.sizes.find(function (x) { return x.ml === l.ml; });
+      return s ? s.price : 0;
+    }
+    function renderCart() {
+      var body = $('#drawer-body');
+      if (!cart.length) {
+        body.innerHTML = '<div class="drawer-empty">' + ICON.bag + '<p>سلتك فارغة حالياً.</p><button class="btn btn-ghost btn-sm" data-close-cart>تصفح المجموعة</button></div>';
+      } else {
+        body.innerHTML = cart.map(function (l) {
+          var p = getProduct(l.id); if (!p) return '';
+          return '<div class="line" data-od-id="line-' + l.key + '">' +
+            '<div class="line-art"><img src="' + p.img + '&w=140&h=160" alt="' + p.name + '" loading="lazy" onerror="this.closest(\'.line-art\').classList.add(\'noimg\')"><svg viewBox="0 0 120 200" aria-hidden="true"><use href="#s-' + p.variant + '"/></svg></div>' +
+            '<div class="line-info">' +
+              '<h4>' + p.name + '</h4><p>' + p.brand + ' · ' + l.ml + ' مل</p>' +
+              '<span class="line-price">' + priceLabel(linePrice(l)) + '</span>' +
+            '</div>' +
+            '<div class="qty"><button type="button" data-dec="' + l.key + '" aria-label="إنقاص الكمية">' + ICON.minus + '</button><span>' + l.qty + '</span><button type="button" data-inc="' + l.key + '" aria-label="زيادة الكمية">' + ICON.plus + '</button></div>' +
+            '<button type="button" class="line-remove" data-rm="' + l.key + '" aria-label="حذف من السلة">' + ICON.trash + '</button>' +
+          '</div>';
+        }).join('');
+      }
+      updateTotal();
+    }
+    function updateTotal() {
+      var t = cart.reduce(function (s, l) { return s + linePrice(l) * l.qty; }, 0);
+      $('#cart-total').textContent = priceLabel(t);
+    }
+    function changeQty(key, d) {
+      var l = cart.find(function (x) { return x.key === key; }); if (!l) return;
+      l.qty += d; if (l.qty < 1) l.qty = 1;
+      save('abeer_cart', cart); renderCart(); updateBadge();
+    }
+    function removeLine(key) {
+      cart = cart.filter(function (x) { return x.key !== key; });
+      save('abeer_cart', cart); renderCart(); updateBadge();
+    }
+    function checkout() {
+      if (!cart.length) { toast('سلتك فارغة'); return; }
+      var order = 'ABR-' + String(Math.floor(100000 + Math.random() * 900000));
+      $('#drawer-body').innerHTML =
+        '<div class="checkout-ok">' +
+          '<div class="seal">' + ICON.check + '</div>' +
+          '<h3 class="display" style="font-size:1.4rem">شكراً لطلبك!</h3>' +
+          '<p>تم استلام طلبك رقم <strong class="gold">' + order + '</strong>. سيتواصل معك فريقنا خلال 24 ساعة لتأكيد التوصيل.</p>' +
+          '<button type="button" class="btn btn-gold" data-close-cart>متابعة التسوق</button>' +
+        '</div>';
+      cart = []; save('abeer_cart', cart); updateBadge();
+    }
+
+    function openModal(id) {
+      var p = getProduct(id); if (!p) return;
+      modalState = { id: id, size: p.sizes[0].ml, qty: 1 };
+      $('#m-name').textContent = p.name;
+      $('#m-brand').textContent = p.brand;
+      $('#m-conc').textContent = p.conc;
+      $('#m-desc').textContent = p.desc;
+      $('#m-top').textContent = p.notes.top;
+      $('#m-heart').textContent = p.notes.heart;
+      $('#m-base').textContent = p.notes.base;
+      $('#m-art').innerHTML = '<img src="' + p.img + '&w=900&h=1000" alt="' + p.name + '" onerror="this.closest(\'.modal-art\').classList.add(\'noimg\')">' +
+        '<svg viewBox="0 0 120 200" aria-hidden="true"><use href="#s-' + p.variant + '"/></svg>';
+      $('#m-sizes').innerHTML = p.sizes.map(function (s, i) {
+        return '<button type="button" class="size' + (i === 0 ? ' active' : '') + '" data-ml="' + s.ml + '"><strong>' + s.ml + ' مل</strong><span>' + priceLabel(s.price) + '</span></button>';
+      }).join('');
+      $('#m-qty').textContent = '1';
+      updateModalPrice();
+      modalOpen = true;
+      $('#modal').classList.add('show');
+      $('#overlay').classList.add('show');
+      document.body.style.overflow = 'hidden';
+    }
+    function closeModal() {
+      modalOpen = false;
+      $('#modal').classList.remove('show');
+      if (!drawerOpen) { $('#overlay').classList.remove('show'); document.body.style.overflow = ''; }
+    }
+    function updateModalPrice() {
+      var p = getProduct(modalState.id); if (!p) return;
+      var s = p.sizes.find(function (x) { return x.ml === modalState.size; });
+      if (s) $('#m-price').textContent = priceLabel(s.price);
+    }
+
+    function openDrawer() {
+      drawerOpen = true;
+      $('#drawer').classList.add('open');
+      $('#overlay').classList.add('show');
+      document.body.style.overflow = 'hidden';
+      renderCart();
+    }
+    function closeDrawer() {
+      drawerOpen = false;
+      $('#drawer').classList.remove('open');
+      if (!modalOpen) { $('#overlay').classList.remove('show'); document.body.style.overflow = ''; }
+    }
+
+    function toast(msg) {
+      var t = $('#toast');
+      t.innerHTML = ICON.check + '<span>' + msg + '</span>';
+      t.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(function () { t.classList.remove('show'); }, 2600);
+    }
+
+    $('#cart-open').addEventListener('click', openDrawer);
+    $('#drawer-close').addEventListener('click', closeDrawer);
+    $('#overlay').addEventListener('click', function () { closeModal(); closeDrawer(); });
+    $('#m-close').addEventListener('click', closeModal);
+    $('#m-sizes').addEventListener('click', function (e) {
+      var b = e.target.closest('.size'); if (!b) return;
+      $$('.size', this).forEach(function (x) { x.classList.remove('active'); });
+      b.classList.add('active');
+      modalState.size = parseInt(b.dataset.ml, 10);
+      updateModalPrice();
+    });
+    $('#m-qminus').addEventListener('click', function () { modalState.qty = Math.max(1, modalState.qty - 1); $('#m-qty').textContent = modalState.qty; });
+    $('#m-qplus').addEventListener('click', function () { modalState.qty = Math.min(9, modalState.qty + 1); $('#m-qty').textContent = modalState.qty; });
+    $('#m-add').addEventListener('click', function () { addToCart(modalState.id, modalState.size, modalState.qty); closeModal(); });
+    $('#checkout').addEventListener('click', checkout);
+
+    $('#filters').addEventListener('click', function (e) {
+      var b = e.target.closest('[data-cat]'); if (!b) return;
+      curFilter = b.dataset.cat;
+      $$('#filters button').forEach(function (x) { x.classList.toggle('active', x === b); });
+      renderCollection();
+    });
+
+    $('#grid').addEventListener('click', function (e) {
+      var add = e.target.closest('[data-add]');
+      if (add) { var p = getProduct(parseInt(add.dataset.add, 10)); if (p) addToCart(p.id, p.sizes[0].ml, 1); return; }
+      var fav = e.target.closest('[data-fav]');
+      if (fav) { toggleFav(parseInt(fav.dataset.fav, 10)); return; }
+      var card = e.target.closest('.card');
+      if (card) openModal(parseInt(card.dataset.id, 10));
+    });
+
+    $('#drawer-body').addEventListener('click', function (e) {
+      var cc = e.target.closest('[data-close-cart]'); if (cc) { closeDrawer(); return; }
+      var inc = e.target.closest('[data-inc]'); if (inc) { changeQty(inc.dataset.inc, 1); return; }
+      var dec = e.target.closest('[data-dec]'); if (dec) { changeQty(dec.dataset.dec, -1); return; }
+      var rm = e.target.closest('[data-rm]'); if (rm) { removeLine(rm.dataset.rm); return; }
+    });
+
+    $('#menu-btn').addEventListener('click', function () { $('#mobile-menu').classList.toggle('open'); });
+    $$('#mobile-menu a').forEach(function (a) {
+      a.addEventListener('click', function () { $('#mobile-menu').classList.remove('open'); });
+    });
+
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') { closeModal(); closeDrawer(); $('#mobile-menu').classList.remove('open'); }
+    });
+
+    window.addEventListener('scroll', function () {
+      var n = $('#nav'); if (!n) return;
+      n.classList.toggle('scrolled', window.scrollY > 40);
+    }, { passive: true });
+
+    renderFilters();
+    renderCollection();
+    renderCart();
+    updateBadge();
+    observeReveals();
+  </script>
+</body>
+</html>
